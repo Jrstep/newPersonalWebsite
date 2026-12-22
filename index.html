@@ -414,6 +414,92 @@
         }
 
         /* Skills */
+        /* Clients */
+        .clients {
+            padding: 72px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .clients .section-title {
+            margin-bottom: 40px;
+        }
+
+        .logo-marquee {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        }
+
+        .logo-track {
+            display: flex;
+            width: max-content;
+            animation: logo-scroll 40s linear infinite;
+        }
+
+        .logo-marquee:hover .logo-track {
+            animation-play-state: paused;
+        }
+
+        .logo-row {
+            display: flex;
+            align-items: center;
+            gap: 72px;
+            list-style: none;
+            margin: 0;
+            padding: 0 36px;
+        }
+
+        .logo-row img {
+            display: block;
+            height: 40px;
+            width: auto;
+            filter: grayscale(1);
+            opacity: 0.7;
+            transition: filter 0.25s ease, opacity 0.25s ease;
+        }
+
+        .logo-row img.logo-tall {
+            height: 56px;
+        }
+
+        .logo-row img.logo-short {
+            height: 26px;
+        }
+
+        .logo-row li:hover img {
+            filter: none;
+            opacity: 1;
+        }
+
+        @keyframes logo-scroll {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .logo-marquee {
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+
+            .logo-track {
+                width: auto;
+                animation: none;
+            }
+
+            .logo-row {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 36px 56px;
+                padding: 0;
+            }
+
+            .logo-row[aria-hidden="true"] {
+                display: none;
+            }
+        }
+
         .skills {
             background: var(--sand);
         }
@@ -497,25 +583,6 @@
         .contact-body p {
             color: var(--muted);
             margin: 0 0 28px;
-        }
-
-        .contact-list {
-            list-style: none;
-            margin: 0 0 32px;
-            padding: 0;
-        }
-
-        .contact-list li + li {
-            margin-top: 10px;
-        }
-
-        .contact-list a {
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .contact-list a:hover {
-            text-decoration: underline;
         }
 
         .button-moss {
@@ -889,6 +956,35 @@
             </div>
         </section>
 
+        <section class="clients" aria-labelledby="clients-title">
+            <div class="container">
+                <div class="section-label">Clients &amp; partners</div>
+                <h2 class="section-title" id="clients-title">Folks I've worked with</h2>
+                <div class="logo-marquee">
+                    <div class="logo-track">
+                        <ul class="logo-row">
+                            <li><img src="images/logos/texas-am.svg" alt="Texas A&amp;M University"></li>
+                            <li><img src="images/logos/baylor.svg" alt="Baylor University"></li>
+                            <li><img src="images/logos/arizona-tech-council.png" alt="Arizona Technology Council"></li>
+                            <li><img src="images/logos/idaho-tech-council.png" alt="Idaho Technology Council"></li>
+                            <li><img src="images/logos/box-elder.png" alt="Box Elder County, Utah" class="logo-tall"></li>
+                            <li><img src="images/logos/colliers.svg" alt="Colliers"></li>
+                            <li><img src="images/logos/verizon.svg" alt="Verizon" class="logo-short"></li>
+                        </ul>
+                        <ul class="logo-row" aria-hidden="true">
+                            <li><img src="images/logos/texas-am.svg" alt=""></li>
+                            <li><img src="images/logos/baylor.svg" alt=""></li>
+                            <li><img src="images/logos/arizona-tech-council.png" alt=""></li>
+                            <li><img src="images/logos/idaho-tech-council.png" alt=""></li>
+                            <li><img src="images/logos/box-elder.png" alt="" class="logo-tall"></li>
+                            <li><img src="images/logos/colliers.svg" alt=""></li>
+                            <li><img src="images/logos/verizon.svg" alt="" class="logo-short"></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="contact">
             <div class="container">
                 <div class="contact-card">
@@ -897,10 +993,7 @@
                         <div class="section-label">Reach out</div>
                         <h2 class="section-title">Let's work together</h2>
                         <p>Need help with data analysis, dashboards, GIS, or process optimization? I'm available for consulting and always happy to talk through a problem.</p>
-                        <ul class="contact-list">
-                            <li><a href="mailto:stephensonjr01@gmail.com">stephensonjr01@gmail.com</a></li>
-                        </ul>
-                        <a href="mailto:stephensonjr01@gmail.com" class="button button-moss">Send me an email</a>
+                        <a href="mailto:stephensonjr01@gmail.com?subject=Hi%20John" class="button button-moss">Contact me</a>
                     </div>
                 </div>
             </div>
