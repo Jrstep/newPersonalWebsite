@@ -596,6 +596,92 @@
             border-color: var(--moss-dark);
         }
 
+        /* Contact dialog */
+        .contact-dialog {
+            width: min(420px, calc(100% - 32px));
+            padding: 32px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: var(--paper);
+            color: var(--ink);
+            box-shadow: 0 24px 60px rgba(31, 42, 36, 0.25);
+        }
+
+        .contact-dialog::backdrop {
+            background: rgba(31, 42, 36, 0.45);
+        }
+
+        .contact-dialog h2 {
+            font-size: 1.6rem;
+            margin: 0 0 6px;
+        }
+
+        .contact-dialog p {
+            color: var(--muted);
+            margin: 0 0 22px;
+        }
+
+        .dialog-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--muted);
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .dialog-close:hover {
+            background: var(--sand);
+            color: var(--ink);
+        }
+
+        .email-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .email-option,
+        .copy-email {
+            display: block;
+            padding: 13px 16px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: #fff;
+            color: var(--ink);
+            font: inherit;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .email-option:hover,
+        .copy-email:hover {
+            border-color: var(--moss);
+            background: #fbfaf6;
+        }
+
+        .copy-email {
+            width: 100%;
+            background: var(--moss);
+            border-color: var(--moss);
+            color: #fff;
+        }
+
+        .copy-email:hover {
+            background: var(--moss-dark);
+            border-color: var(--moss-dark);
+        }
+
         footer {
             padding: 32px 0 48px;
             color: var(--muted);
@@ -993,12 +1079,25 @@
                         <div class="section-label">Reach out</div>
                         <h2 class="section-title">Let's work together</h2>
                         <p>Need help with data analysis, dashboards, GIS, or process optimization? I'm available for consulting and always happy to talk through a problem.</p>
-                        <a href="mailto:stephensonjr01@gmail.com?subject=Hi%20John" class="button button-moss">Contact me</a>
+                        <a href="mailto:stephensonjr01@gmail.com?subject=Hi%20John" class="button button-moss" id="contact-open" aria-haspopup="dialog">Contact me</a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
+
+    <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
+        <button type="button" class="dialog-close" id="contact-close" aria-label="Close">×</button>
+        <h2 id="contact-dialog-title">Send me an email</h2>
+        <p>Pick how you'd like to write.</p>
+        <div class="email-options">
+            <a class="email-option" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=stephensonjr01@gmail.com&amp;su=Hi%20John" target="_blank" rel="noopener">Gmail</a>
+            <a class="email-option" href="https://outlook.live.com/mail/0/deeplink/compose?to=stephensonjr01@gmail.com&amp;subject=Hi%20John" target="_blank" rel="noopener">Outlook</a>
+            <a class="email-option" href="https://compose.mail.yahoo.com/?to=stephensonjr01@gmail.com&amp;subject=Hi%20John" target="_blank" rel="noopener">Yahoo Mail</a>
+            <a class="email-option" href="mailto:stephensonjr01@gmail.com?subject=Hi%20John">Default mail app</a>
+        </div>
+        <button type="button" class="copy-email" id="copy-email" data-email="stephensonjr01@gmail.com">Copy email address</button>
+    </dialog>
 
     <footer>
         <div class="container">
@@ -1069,6 +1168,55 @@
             a.addEventListener('timeupdate', onTimeUpdate);
             b.addEventListener('timeupdate', onTimeUpdate);
             play(active);
+        })();
+
+        (function () {
+            const dialog = document.getElementById('contact-dialog');
+            const openLink = document.getElementById('contact-open');
+            const copyButton = document.getElementById('copy-email');
+            if (!dialog || typeof dialog.showModal !== 'function') return;
+
+            openLink.addEventListener('click', function (event) {
+                event.preventDefault();
+                dialog.showModal();
+            });
+
+            document.getElementById('contact-close').addEventListener('click', function () {
+                dialog.close();
+            });
+
+            dialog.addEventListener('click', function (event) {
+                if (event.target !== dialog) return;
+                const box = dialog.getBoundingClientRect();
+                const outside = event.clientX < box.left || event.clientX > box.right ||
+                    event.clientY < box.top || event.clientY > box.bottom;
+                if (outside) dialog.close();
+            });
+
+            dialog.querySelectorAll('.email-option').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    dialog.close();
+                });
+            });
+
+            copyButton.addEventListener('click', function () {
+                const email = copyButton.dataset.email;
+                const done = function (label) {
+                    copyButton.textContent = label;
+                    setTimeout(function () {
+                        copyButton.textContent = 'Copy email address';
+                    }, 2500);
+                };
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(email).then(function () {
+                        done('Copied!');
+                    }, function () {
+                        done(email);
+                    });
+                } else {
+                    done(email);
+                }
+            });
         })();
     </script>
 </body>
