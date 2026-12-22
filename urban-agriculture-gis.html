@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Agriculture Geospatial Analysis · John Stephenson</title>
+    <meta name="description" content="Senior research project using ArcGIS Pro to find the best community garden locations in Minneapolis.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f7f4ee;
+            --sand: #ece5d8;
+            --moss: #5d6b3c;
+            --moss-dark: #48552d;
+            --ink: #1f2a24;
+            --muted: #5f675f;
+            --line: #ddd4c3;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--moss);
+        }
+
+        h1, h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 600;
+            line-height: 1.15;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(247, 244, 238, 0.96);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .site-nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            max-width: 1100px;
+        }
+
+        .brand {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .back-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+
+        header {
+            padding: 72px 0 32px;
+        }
+
+        .label {
+            color: var(--moss);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            margin-bottom: 16px;
+        }
+
+        .lede {
+            font-size: 1.15rem;
+            color: var(--muted);
+            margin: 0 0 24px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--moss-dark);
+            background: #eef0e4;
+            border-radius: 999px;
+            padding: 4px 12px;
+        }
+
+        .art {
+            margin: 16px 0 0;
+            aspect-ratio: 16 / 7;
+            background: #e9e2d2;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .art svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        section {
+            padding: 48px 0 0;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .factors {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .factor {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            font-weight: 500;
+        }
+
+        .muted {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            margin-top: 24px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .facts > div {
+            padding: 16px 18px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .facts > div + div {
+            border-left: 1px solid var(--line);
+        }
+
+        .facts span {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        ol.steps {
+            margin: 0;
+            padding-left: 22px;
+            color: var(--muted);
+        }
+
+        ol.steps li + li {
+            margin-top: 8px;
+        }
+
+        ol.steps strong {
+            color: var(--ink);
+        }
+
+        footer {
+            padding: 64px 0 48px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        footer .inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            border-top: 1px solid var(--line);
+            padding-top: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .factors,
+            .facts {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .facts > div:nth-child(3) {
+                border-left: 0;
+            }
+
+            .facts > div:nth-child(n + 3) {
+                border-top: 1px solid var(--line);
+            }
+
+            footer .inner {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="site-nav">
+        <div class="container">
+            <a href="index.html" class="brand">John Stephenson</a>
+            <a href="index.html#projects" class="back-link">← All projects</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header>
+            <div class="label">Senior research · Dordt University</div>
+            <h1>Where should Minneapolis put its next community garden?</h1>
+            <p class="lede"><em>Geospatial Analysis of Urban Agriculture: Identifying Optimal Community Garden Locations in Minneapolis</em></p>
+            <div class="tags">
+                <span class="tag">ArcGIS Pro</span>
+                <span class="tag">Excel</span>
+                <span class="tag">Spatial analysis</span>
+            </div>
+        </header>
+
+        <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice">
+                <g fill="none" stroke="#c9b48a" stroke-width="1.5">
+                    <ellipse cx="420" cy="140" rx="60" ry="40"/>
+                    <ellipse cx="420" cy="140" rx="110" ry="74"/>
+                    <ellipse cx="420" cy="140" rx="165" ry="110"/>
+                    <ellipse cx="420" cy="140" rx="225" ry="150"/>
+                </g>
+                <g fill="#5d6b3c" opacity="0.18">
+                    <rect x="60" y="50" width="54" height="54" rx="5"/>
+                    <rect x="124" y="50" width="54" height="54" rx="5"/>
+                    <rect x="188" y="50" width="54" height="54" rx="5"/>
+                    <rect x="60" y="114" width="54" height="54" rx="5"/>
+                    <rect x="188" y="114" width="54" height="54" rx="5"/>
+                    <rect x="60" y="178" width="54" height="54" rx="5"/>
+                    <rect x="124" y="178" width="54" height="54" rx="5"/>
+                </g>
+                <rect x="124" y="114" width="54" height="54" rx="5" fill="#5d6b3c" opacity="0.6"/>
+                <path d="M420 96 c-20 0 -34 14 -34 32 c0 24 34 56 34 56 s34 -32 34 -56 c0 -18 -14 -32 -34 -32z" fill="#5d6b3c"/>
+                <circle cx="420" cy="128" r="11" fill="#f7f4ee"/>
+            </svg>
+        </div>
+
+        <div class="facts">
+            <div><span>School</span>Dordt University</div>
+            <div><span>Program</span>B.S. Agriculture: Plant Science</div>
+            <div><span>Tools</span>ArcGIS Pro, Excel</div>
+            <div><span>Area</span>Minneapolis, MN</div>
+        </div>
+
+        <section>
+            <h2>The goal</h2>
+            <p class="muted">Build a system in ArcGIS Pro that finds the best places in Minneapolis for a community garden.</p>
+        </section>
+
+        <section>
+            <h2>Factors weighed</h2>
+            <div class="factors">
+                <div class="factor">Low food access (USDA)</div>
+                <div class="factor">Poverty rate</div>
+                <div class="factor">Crime rate</div>
+                <div class="factor">Nearby churches</div>
+                <div class="factor">Distance from Superfund sites</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Process</h2>
+            <ol class="steps">
+                <li><strong>Find the data.</strong> Searched out a dataset for each factor.</li>
+                <li><strong>Prep it.</strong> Formatted and manipulated the data in Excel and ArcGIS Pro.</li>
+                <li><strong>Map it.</strong> Visualized every layer in ArcGIS Pro to spot patterns.</li>
+                <li><strong>Pick the sites.</strong> Combined the layers into one system to find the optimal garden locations.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="inner">
+                <span>© <span id="year">2026</span> John Stephenson</span>
+                <a href="index.html#projects">← Back to all projects</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

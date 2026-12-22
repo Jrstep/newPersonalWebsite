@@ -3,145 +3,337 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>University Admissions & Marketing Analytics | John Stephenson</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>University Admissions &amp; Marketing Analytics · John Stephenson</title>
+    <meta name="description" content="Interactive career-exploration dashboards for Baylor University and Texas A&amp;M.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            line-height: 1.6;
+        :root {
+            --paper: #f7f4ee;
+            --sand: #ece5d8;
+            --moss: #5d6b3c;
+            --moss-dark: #48552d;
+            --ink: #1f2a24;
+            --muted: #5f675f;
+            --line: #ddd4c3;
+            --radius: 14px;
         }
-        
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
         a {
-            color: #6C8EBF;
+            color: var(--moss);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 600;
+            line-height: 1.15;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(247, 244, 238, 0.96);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .site-nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            max-width: 1100px;
+        }
+
+        .brand {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--ink);
             text-decoration: none;
         }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        .dashboard-link {
-            display: block;
-            padding: 1.25rem 1.5rem;
-            border: 2px solid #64748b;
-            border-radius: 8px;
-            background: #f8fafc;
-            transition: all 0.2s ease;
-        }
-        
-        .dashboard-link:hover {
-            border-color: #6C8EBF;
-            background: #f1f5f9;
-            box-shadow: 0 4px 12px rgba(108, 142, 191, 0.15);
-        }
-        
-        .dashboard-link h3 {
-            color: #334155;
+
+        .back-link {
+            font-size: 0.85rem;
             font-weight: 600;
-            margin-bottom: 0.5rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
         }
-        
-        .dashboard-link p {
-            color: #64748b;
-            font-size: 0.9375rem;
-            margin-bottom: 0.75rem;
-        }
-        
-        .dashboard-link .link-text {
-            font-size: 0.875rem;
-            color: #6C8EBF;
-            font-weight: 500;
-        }
-        
-        .dashboard-link:hover .link-text {
+
+        .back-link:hover {
             text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+
+        header {
+            padding: 72px 0 32px;
+        }
+
+        .label {
+            color: var(--moss);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            margin-bottom: 16px;
+        }
+
+        .lede {
+            max-width: 720px;
+            font-size: 1.15rem;
+            color: var(--muted);
+            margin: 0 0 24px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--moss-dark);
+            background: #eef0e4;
+            border-radius: 999px;
+            padding: 4px 12px;
+        }
+
+        section {
+            padding: 48px 0 0;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+        }
+
+        p {
+            margin: 0 0 16px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .dashboards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .dashboard-link {
+            display: flex;
+            flex-direction: column;
+            padding: 26px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            color: inherit;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .dashboard-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(31, 42, 36, 0.1);
+        }
+
+        .dashboard-link h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-link p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        .link-text {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--moss);
+        }
+
+        figure {
+            margin: 0;
+        }
+
+        .shots {
+            display: grid;
+            gap: 20px;
+        }
+
+        .shots img {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+        }
+
+        figcaption {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        ul.list {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--muted);
+        }
+
+        ul.list li + li {
+            margin-top: 8px;
+        }
+
+        ul.list strong {
+            color: var(--ink);
+        }
+
+        footer {
+            padding: 64px 0 48px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        footer .inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            border-top: 1px solid var(--line);
+            padding-top: 24px;
+        }
+
+        @media (max-width: 700px) {
+            .dashboards {
+                grid-template-columns: 1fr;
+            }
+
+            footer .inner {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .dashboard-link:hover {
+                transform: none;
+            }
         }
     </style>
 </head>
-<body class="bg-white text-gray-900">
-    <div class="max-w-5xl mx-auto px-6 py-12 md:py-16">
-        <!-- Navigation -->
-        <nav class="mb-8">
-            <a href="index.html" class="text-sm text-gray-600 hover:text-gray-900">← Back to Home</a>
-        </nav>
-
-        <!-- Project Overview -->
-        <div class="mb-12">
-            <h1 class="text-4xl md:text-5xl font-bold mb-4" style="color: #6C8EBF;">
-                University Admissions & Marketing Analytics
-            </h1>
-            <p class="text-lg text-gray-700 leading-relaxed max-w-3xl">
-                Built interactive career-exploration dashboards for university partners to support admissions and marketing. These tools help prospective and current students explore trends, jobs, pay, and skills by graduate level, academic college, and military branch.
-            </p>
+<body>
+    <nav class="site-nav">
+        <div class="container">
+            <a href="index.html" class="brand">John Stephenson</a>
+            <a href="index.html#projects" class="back-link">← All projects</a>
         </div>
+    </nav>
 
-        <hr class="border-gray-300 mb-12">
-
-        <!-- Dashboard Links -->
-        <div class="mb-12 space-y-6">
-            <h2 class="text-2xl font-semibold mb-4" style="color: #334155;">Explore the Dashboards</h2>
-            
-            <a href="https://professionaleducation.web.baylor.edu/online-hybrid-programs/career-navigator" target="_blank" rel="noopener noreferrer" class="dashboard-link">
-                <h3>Baylor University — Career Navigator</h3>
-                <p>Explore careers within each graduate level. View trends, jobs, pay, and skills to support program discovery and admissions.</p>
-                <span class="link-text">Open Baylor Career Navigator →</span>
-            </a>
-            
-            <a href="https://texasaandm.eimpactv3.com/dashboards/350/tamu/home" target="_blank" rel="noopener noreferrer" class="dashboard-link">
-                <h3>Texas A&M — Texas Station</h3>
-                <p>Careers data for all academic colleges and all military branches. Built for Texas A&M Texas Station to support student and stakeholder decisions.</p>
-                <span class="link-text">Open Texas A&M Dashboard →</span>
-            </a>
-        </div>
-
-        <hr class="border-gray-300 mb-12">
-
-        <!-- Details -->
-        <div class="space-y-8">
-            <div>
-                <h2 class="text-2xl font-semibold mb-4" style="color: #334155;">Overview</h2>
-                <p class="text-gray-700 leading-relaxed">
-                    Universities needed better ways to show prospective and current students what careers and outcomes align with their programs. Admissions and marketing teams wanted data-driven tools that could highlight trends, salary potential, in-demand skills, and pathways by graduate level, college, and military affiliation—without requiring custom reports or static PDFs.
-                </p>
+    <main class="container">
+        <header>
+            <div class="label">Project · Dashboards</div>
+            <h1>University Admissions &amp; Marketing Analytics</h1>
+            <p class="lede">Interactive career-exploration dashboards that help prospective and current students explore trends, jobs, pay, and skills by graduate level, academic college, and military branch.</p>
+            <div class="tags">
+                <span class="tag">Dashboards</span>
+                <span class="tag">Data Visualization</span>
+                <span class="tag">HTML</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">SQL</span>
             </div>
+        </header>
 
-            <div>
-                <h2 class="text-2xl font-semibold mb-4" style="color: #334155;">Solution</h2>
-                <p class="text-gray-700 leading-relaxed mb-4">
-                    I developed interactive dashboards tailored to each partner’s audience and data:
-                </p>
-                <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
-                    <li><strong>Baylor Career Navigator</strong> — Graduate-level career exploration with trends, jobs, pay, and skills to support program discovery and admissions conversations.</li>
-                    <li><strong>Texas A&M Texas Station</strong> — Careers data across all academic colleges and military branches to support student and stakeholder decisions.</li>
-                    <li>Filtering and drill-down so users can explore by program, college, branch, or outcome.</li>
-                    <li>Consistent design and UX so each dashboard fits the institution’s brand and use cases.</li>
-                </ul>
+        <section>
+            <h2>Explore the dashboards</h2>
+            <div class="dashboards">
+                <a href="https://professionaleducation.web.baylor.edu/online-hybrid-programs/career-navigator" target="_blank" rel="noopener noreferrer" class="dashboard-link">
+                    <h3>Baylor University · Career Navigator</h3>
+                    <p>Explore careers within each graduate level, with trends, jobs, pay, and skills to support program discovery and admissions.</p>
+                    <span class="link-text">Open Baylor Career Navigator →</span>
+                </a>
+                <a href="https://texasaandm.eimpactv3.com/dashboards/350/tamu/home" target="_blank" rel="noopener noreferrer" class="dashboard-link">
+                    <h3>Texas A&amp;M · Texas Station</h3>
+                    <p>Career data for every academic college and military branch, built to support student and stakeholder decisions.</p>
+                    <span class="link-text">Open Texas A&amp;M dashboard →</span>
+                </a>
             </div>
+        </section>
 
-            <div>
-                <h2 class="text-2xl font-semibold mb-4" style="color: #334155;">Results</h2>
-                <p class="text-gray-700 leading-relaxed">
-                    The dashboards give admissions and marketing teams a single place to point prospects and students for career data. Users can explore outcomes on their own, and staff can reference the same views in conversations and materials. The tools support storytelling with data and help institutions differentiate their programs with clear, interactive career insights.
-                </p>
-            </div>
+        <section class="shots">
+            <figure>
+                <img src="images/baylor-career-navigator-1.png" alt="Baylor Career Navigator showing program and career filters with job and salary summary tiles." loading="lazy">
+                <figcaption>Baylor Career Navigator: pick a program and career to see jobs, pay, and posting intensity.</figcaption>
+            </figure>
+            <figure>
+                <img src="images/baylor-career-navigator-2.png" alt="Tables of the top 20 hard skills and top 20 soft skills in demand, with posting counts and salary." loading="lazy">
+                <figcaption>Top hard and soft skills employers are asking for, with recent posting trends and salaries.</figcaption>
+            </figure>
+        </section>
 
-            <div class="bg-gray-50 border-2 rounded p-6" style="border-color: #64748b;">
-                <h3 class="font-medium text-lg mb-3" style="color: #334155;">Technologies Used</h3>
-                <div class="flex flex-wrap gap-2 text-sm text-gray-600">
-                    <span>HTML</span>
-                    <span>•</span>
-                    <span>JavaScript</span>
-                    <span>•</span>
-                    <span>Data Analysis</span>
-                    <span>•</span>
-                    <span>SQL</span>
-                    <span>•</span>
-                    <span>Marketing</span>
-                </div>
+        <section>
+            <h2>The problem</h2>
+            <p class="muted">Universities needed better ways to show students which careers and outcomes line up with their programs. Admissions and marketing teams wanted data-driven tools that highlight trends, salary potential, in-demand skills, and pathways, without custom reports or static PDFs.</p>
+        </section>
+
+        <section>
+            <h2>The solution</h2>
+            <ul class="list">
+                <li><strong>Baylor Career Navigator:</strong> graduate-level career exploration with trends, jobs, pay, and skills for program discovery and admissions conversations.</li>
+                <li><strong>Texas A&amp;M Texas Station:</strong> career data across all academic colleges and military branches.</li>
+                <li><strong>Filtering and drill-down:</strong> explore by program, college, branch, or outcome.</li>
+                <li><strong>Consistent design:</strong> each dashboard fits the institution's brand and use cases.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Results</h2>
+            <p class="muted">Admissions and marketing teams now have one place to send prospects and students for career data. Users explore outcomes on their own, and staff reference the same views in conversations and materials, helping each institution set its programs apart with clear, interactive career insights.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="inner">
+                <span>© <span id="year">2026</span> John Stephenson</span>
+                <a href="index.html#projects">← Back to all projects</a>
             </div>
         </div>
-    </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
 </body>
 </html>

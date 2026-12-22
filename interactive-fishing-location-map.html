@@ -3,107 +3,259 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Fishing Location Map | John Stephenson</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <!-- Custom CSS -->
+    <title>Interactive Fishing Location Map · John Stephenson</title>
+    <meta name="description" content="An interactive Leaflet map connected to Google Sheets that shows fishing locations and catch data.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css">
     <link rel="stylesheet" href="fishing-map-style.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            line-height: 1.6;
+        :root {
+            --paper: #f7f4ee;
+            --sand: #ece5d8;
+            --moss: #5d6b3c;
+            --moss-dark: #48552d;
+            --ink: #1f2a24;
+            --muted: #5f675f;
+            --line: #ddd4c3;
+            --radius: 14px;
         }
-        
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
         a {
-            color: #6C8EBF;
+            color: var(--moss);
+        }
+
+        h1, h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-weight: 600;
+            line-height: 1.15;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1100;
+            background: rgba(247, 244, 238, 0.96);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .site-nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            max-width: 1100px;
+        }
+
+        .brand {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--ink);
             text-decoration: none;
         }
-        
-        a:hover {
+
+        .back-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
             text-decoration: underline;
+            text-underline-offset: 6px;
+        }
+
+        header {
+            padding: 72px 0 32px;
+        }
+
+        .label {
+            color: var(--moss);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            margin-bottom: 16px;
+        }
+
+        .lede {
+            max-width: 720px;
+            font-size: 1.15rem;
+            color: var(--muted);
+            margin: 0 0 24px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--moss-dark);
+            background: #eef0e4;
+            border-radius: 999px;
+            padding: 4px 12px;
+        }
+
+        section {
+            padding: 48px 0 0;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+        }
+
+        p {
+            margin: 0 0 16px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .map-note {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        ul.list {
+            margin: 0;
+            padding-left: 20px;
+            color: var(--muted);
+        }
+
+        ul.list li + li {
+            margin-top: 8px;
+        }
+
+        footer {
+            padding: 64px 0 48px;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        footer .inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            border-top: 1px solid var(--line);
+            padding-top: 24px;
+        }
+
+        @media (max-width: 700px) {
+            footer .inner {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
-<body class="bg-white text-gray-900">
-    <div class="max-w-5xl mx-auto px-6 py-12 md:py-16">
-        <!-- Navigation -->
-        <nav class="mb-8">
-            <a href="index.html" class="text-sm text-gray-600 hover:text-gray-900">← Back to Home</a>
-        </nav>
-
-        <!-- Project Overview -->
-        <div class="mb-12">
-            <h1 class="text-4xl md:text-5xl font-bold mb-4" style="color: #6C8EBF;">
-                Interactive Fishing Location Map
-            </h1>
-            <p class="text-lg text-gray-700 leading-relaxed max-w-3xl">
-                Built an interactive map that connects to Google Sheets to visualize fishing locations and catch data. The map updates automatically as new data is added, making it easy to track successful spots and plan future trips.
-            </p>
+<body>
+    <nav class="site-nav">
+        <div class="container">
+            <a href="index.html" class="brand">John Stephenson</a>
+            <a href="index.html#projects" class="back-link">← All projects</a>
         </div>
+    </nav>
 
-        <hr class="border-gray-300 mb-12">
-
-        <!-- Map Section -->
-        <div class="mb-12">
-            <div id="map"></div>
-        </div>
-
-        <!-- Details -->
-        <div class="space-y-8">
-            <div>
-                <h2 class="text-2xl font-semibold mb-4" style="color: #334155;">Overview</h2>
-                <p class="text-gray-700 leading-relaxed">
-                    Tracking fishing locations and catch data was scattered across multiple spreadsheets and notes. There was no easy way to visualize where successful fishing spots were located or to see patterns in catch data over time. A solution was needed that would make it simple to log locations and instantly see them on a map.
-                </p>
+    <main class="container">
+        <header>
+            <div class="label">Project · Mapping</div>
+            <h1>Interactive Fishing Location Map</h1>
+            <p class="lede">A live map connected to Google Sheets that shows my fishing spots and catch data. Add a row to the sheet and it appears on the map.</p>
+            <div class="tags">
+                <span class="tag">MapLibre GL</span>
+                <span class="tag">Google Sheets</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">CSS</span>
             </div>
+        </header>
 
-            <div>
-                <h2 class="text-2xl font-semibold mb-4" style="color: #334155;">Solution</h2>
-                <p class="text-gray-700 leading-relaxed mb-4">
-                    I developed an interactive map using Leaflet.js that connects directly to a Google Sheets data source. The solution includes:
-                </p>
-                <ul class="list-disc list-inside text-gray-700 space-y-2 ml-4">
-                    <li>Real-time data synchronization from Google Sheets</li>
-                    <li>Color-coded markers showing catch success (green for fish caught, gray for no fish)</li>
-                    <li>Interactive popups with location details, flies used, and notes</li>
-                    <li>Automatic map bounds adjustment to show all locations</li>
-                    <li>Responsive design that works on desktop and mobile devices</li>
-                </ul>
-            </div>
-
-            <div>
-                <h2 class="text-2xl font-semibold mb-4" style="color: #334155;">Results</h2>
-                <p class="text-gray-700 leading-relaxed">
-                    The map makes it easy to visualize fishing locations and identify patterns in successful spots. Adding new locations is as simple as updating the Google Sheet, and the map automatically reflects the changes. This has made trip planning much more efficient and helped identify the most productive areas.
-                </p>
-            </div>
-
-            <div class="bg-gray-50 border-2 rounded p-6" style="border-color: #64748b;">
-                <h3 class="font-medium text-lg mb-3" style="color: #334155;">Technologies Used</h3>
-                <div class="flex flex-wrap gap-2 text-sm text-gray-600">
-                    <span>Leaflet.js</span>
-                    <span>•</span>
-                    <span>Google Sheets API</span>
-                    <span>•</span>
-                    <span>JavaScript</span>
-                    <span>•</span>
-                    <span>CSS</span>
+        <section>
+            <div class="map-wrap">
+                <div id="map" role="region" aria-label="Map of fishing locations"></div>
+                <div class="map-loading" id="map-loading">
+                    <span class="loading-spinner"></span>
+                    Loading fishing spots…
+                </div>
+                <div class="map-legend">
+                    <div class="legend-item"><span class="legend-dot" style="background: #5d6b3c;"></span>Fish caught</div>
+                    <div class="legend-item"><span class="legend-dot" style="background: #a59f92;"></span>No fish</div>
                 </div>
             </div>
-        </div>
-    </div>
+            <p class="map-note">Click a spot to see the flies used and notes. Hold Ctrl (or use two fingers) to zoom.</p>
+        </section>
 
-    <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    
-    <!-- Papa Parse for CSV parsing -->
+        <section>
+            <h2>The problem</h2>
+            <p class="muted">Fishing locations and catch notes were scattered across spreadsheets and notes, with no easy way to see where the good spots were or spot patterns over time.</p>
+        </section>
+
+        <section>
+            <h2>The solution</h2>
+            <ul class="list">
+                <li>Pulls live data straight from a published Google Sheet.</li>
+                <li>A vector basemap with terrain shading, built with MapLibre GL.</li>
+                <li>Color-coded markers: green where fish were caught, gray where they weren't.</li>
+                <li>Popups with location details, flies used, and notes.</li>
+                <li>Automatically zooms to fit every location.</li>
+                <li>Works on desktop and mobile.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Results</h2>
+            <p class="muted">Logging a new spot is as simple as updating the sheet. Seeing every location at once makes it easy to find the most productive areas and plan the next trip.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="inner">
+                <span>© <span id="year">2026</span> John Stephenson</span>
+                <a href="index.html#projects">← Back to all projects</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+    <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-    
-    <!-- Custom JS -->
     <script src="fishing-map-script.js"></script>
 </body>
 </html>
-
