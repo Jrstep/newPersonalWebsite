@@ -433,47 +433,107 @@
         .logo-track {
             display: flex;
             width: max-content;
-            animation: logo-scroll 40s linear infinite;
+            animation: logo-scroll 27s linear infinite;
+            will-change: transform;
+            backface-visibility: hidden;
+            transition: opacity 0.25s ease;
         }
 
-        .logo-marquee:hover .logo-track {
+        .logo-track.is-pending {
+            opacity: 0;
             animation-play-state: paused;
         }
 
         .logo-row {
             display: flex;
+            flex: 0 0 auto;
             align-items: center;
-            gap: 72px;
+            height: 60px;
             list-style: none;
             margin: 0;
-            padding: 0 36px;
+            padding: 0;
+        }
+
+        .logo-row li {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            padding: 0 28px;
         }
 
         .logo-row img {
             display: block;
-            height: 40px;
-            width: auto;
+            width: var(--logo-w);
+            height: var(--logo-h);
+            max-width: none;
+            object-fit: contain;
             filter: grayscale(1);
-            opacity: 0.7;
+            opacity: 0.8;
             transition: filter 0.25s ease, opacity 0.25s ease;
+            user-select: none;
+            -webkit-user-drag: none;
         }
 
-        .logo-row img.logo-tall {
-            height: 56px;
-        }
+        .logo-row li:nth-child(1) img { --logo-w: 166px; --logo-h: 36px; }
+        .logo-row li:nth-child(2) img { --logo-w: 180px; --logo-h: 33px; }
+        .logo-row li:nth-child(3) img { --logo-w: 152px; --logo-h: 38px; }
+        .logo-row li:nth-child(4) img { --logo-w: 150px; --logo-h: 48px; }
+        .logo-row li:nth-child(5) img { --logo-w: 90px;  --logo-h: 52px; }
+        .logo-row li:nth-child(6) img { --logo-w: 74px;  --logo-h: 42px; }
+        .logo-row li:nth-child(7) img { --logo-w: 131px; --logo-h: 29px; }
 
-        .logo-row img.logo-short {
-            height: 26px;
-        }
+        @media (hover: hover) and (pointer: fine) {
+            .logo-marquee:hover .logo-track {
+                animation-play-state: paused;
+            }
 
-        .logo-row li:hover img {
-            filter: none;
-            opacity: 1;
+            .logo-row li:hover img {
+                filter: none;
+                opacity: 1;
+            }
         }
 
         @keyframes logo-scroll {
+            from {
+                transform: translate3d(0, 0, 0);
+            }
             to {
-                transform: translateX(-50%);
+                transform: translate3d(-50%, 0, 0);
+            }
+        }
+
+        @media (max-width: 760px) {
+            .clients {
+                padding: 56px 0;
+            }
+
+            .clients .section-title {
+                margin-bottom: 28px;
+            }
+
+            .logo-marquee {
+                margin: 0 -24px;
+                -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+                mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+            }
+
+            .logo-track {
+                animation-duration: 17s;
+            }
+
+            .logo-row {
+                height: 52px;
+            }
+
+            .logo-row li {
+                padding: 0 18px;
+            }
+
+            .logo-row img {
+                width: calc(var(--logo-w) * 0.86);
+                height: calc(var(--logo-h) * 0.86);
+                opacity: 0.9;
             }
         }
 
@@ -490,13 +550,41 @@
 
             .logo-row {
                 flex-wrap: wrap;
+                flex: 1 1 auto;
+                min-width: 0;
                 justify-content: center;
-                gap: 36px 56px;
+                height: auto;
+                gap: 32px 0;
                 padding: 0;
             }
 
             .logo-row[aria-hidden="true"] {
                 display: none;
+            }
+        }
+
+        @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+            .logo-marquee {
+                margin: 0;
+            }
+
+            .logo-row {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 24px 12px;
+            }
+
+            .logo-row li {
+                height: 48px;
+                padding: 0 6px;
+            }
+
+            .logo-row li:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .logo-row img {
+                max-width: 100%;
             }
         }
 
@@ -1046,26 +1134,27 @@
                 <div class="section-label">Clients &amp; partners</div>
                 <h2 class="section-title" id="clients-title">Folks I've worked with</h2>
                 <div class="logo-marquee">
-                    <div class="logo-track">
+                    <div class="logo-track is-pending">
                         <ul class="logo-row">
-                            <li><img src="images/logos/texas-am.svg" alt="Texas A&amp;M University"></li>
-                            <li><img src="images/logos/baylor.svg" alt="Baylor University"></li>
-                            <li><img src="images/logos/arizona-tech-council.png" alt="Arizona Technology Council"></li>
-                            <li><img src="images/logos/idaho-tech-council.png" alt="Idaho Technology Council"></li>
-                            <li><img src="images/logos/box-elder.png" alt="Box Elder County, Utah" class="logo-tall"></li>
-                            <li><img src="images/logos/colliers.svg" alt="Colliers"></li>
-                            <li><img src="images/logos/verizon.svg" alt="Verizon" class="logo-short"></li>
+                            <li><img src="images/logos/texas-am.svg" alt="Texas A&amp;M University" width="166" height="36"></li>
+                            <li><img src="images/logos/baylor.svg" alt="Baylor University" width="180" height="33"></li>
+                            <li><img src="images/logos/arizona-tech-council.png" alt="Arizona Technology Council" width="152" height="38"></li>
+                            <li><img src="images/logos/idaho-tech-council.png" alt="Idaho Technology Council" width="150" height="48"></li>
+                            <li><img src="images/logos/box-elder.png" alt="Box Elder County, Utah" width="90" height="52"></li>
+                            <li><img src="images/logos/colliers.svg" alt="Colliers" width="74" height="42"></li>
+                            <li><img src="images/logos/verizon.svg" alt="Verizon" width="131" height="29"></li>
                         </ul>
                         <ul class="logo-row" aria-hidden="true">
-                            <li><img src="images/logos/texas-am.svg" alt=""></li>
-                            <li><img src="images/logos/baylor.svg" alt=""></li>
-                            <li><img src="images/logos/arizona-tech-council.png" alt=""></li>
-                            <li><img src="images/logos/idaho-tech-council.png" alt=""></li>
-                            <li><img src="images/logos/box-elder.png" alt="" class="logo-tall"></li>
-                            <li><img src="images/logos/colliers.svg" alt=""></li>
-                            <li><img src="images/logos/verizon.svg" alt="" class="logo-short"></li>
+                            <li><img src="images/logos/texas-am.svg" alt="" width="166" height="36"></li>
+                            <li><img src="images/logos/baylor.svg" alt="" width="180" height="33"></li>
+                            <li><img src="images/logos/arizona-tech-council.png" alt="" width="152" height="38"></li>
+                            <li><img src="images/logos/idaho-tech-council.png" alt="" width="150" height="48"></li>
+                            <li><img src="images/logos/box-elder.png" alt="" width="90" height="52"></li>
+                            <li><img src="images/logos/colliers.svg" alt="" width="74" height="42"></li>
+                            <li><img src="images/logos/verizon.svg" alt="" width="131" height="29"></li>
                         </ul>
                     </div>
+                    <noscript><style>.logo-track.is-pending { opacity: 1; animation-play-state: running; }</style></noscript>
                 </div>
             </div>
         </section>
@@ -1115,6 +1204,70 @@
             window.addEventListener('scroll', updateNav, { passive: true });
 
             document.getElementById('year').textContent = new Date().getFullYear();
+        })();
+
+        (function () {
+            const track = document.querySelector('.logo-track');
+            if (!track) return;
+
+            const storageKey = 'logo-scroll-progress';
+            let revealed = false;
+
+            function getAnimation() {
+                if (!track.getAnimations) return null;
+                return track.getAnimations().find(function (animation) {
+                    return animation.animationName === 'logo-scroll';
+                }) || null;
+            }
+
+            function saveProgress() {
+                if (!revealed) return;
+                try {
+                    const animation = getAnimation();
+                    if (!animation || animation.currentTime === null) return;
+                    const duration = animation.effect.getTiming().duration;
+                    if (typeof duration === 'number' && duration > 0) {
+                        sessionStorage.setItem(storageKey, String((animation.currentTime % duration) / duration));
+                    }
+                } catch (error) {
+                    // Storage may be unavailable in private browsing.
+                }
+            }
+
+            function reveal() {
+                if (revealed) return;
+                revealed = true;
+                try {
+                    const saved = sessionStorage.getItem(storageKey);
+                    const animation = getAnimation();
+                    if (saved !== null && animation) {
+                        const progress = Number(saved);
+                        const duration = animation.effect.getTiming().duration;
+                        if (isFinite(progress) && progress >= 0 && progress < 1 && typeof duration === 'number') {
+                            animation.currentTime = progress * duration;
+                        }
+                    }
+                } catch (error) {
+                    // Start from the beginning if the saved position can't be read.
+                }
+                track.classList.remove('is-pending');
+            }
+
+            const images = Array.from(track.querySelectorAll('img'));
+            const ready = images.map(function (image) {
+                if (typeof image.decode === 'function') {
+                    return image.decode().catch(function () {});
+                }
+                return Promise.resolve();
+            });
+
+            Promise.all(ready).then(reveal);
+            window.setTimeout(reveal, 1500);
+
+            window.addEventListener('pagehide', saveProgress);
+            document.addEventListener('visibilitychange', function () {
+                if (document.visibilityState === 'hidden') saveProgress();
+            });
         })();
 
         (function () {
