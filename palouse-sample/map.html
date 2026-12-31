@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map · Palouse Properties</title>
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/maplibre/maplibre-gl.css">
+</head>
+<body>
+  <div class="sample-banner">
+    <strong>Sample site.</strong> This is an idea for the Palouse Properties website. It is not the official office site.
+    Forms here do not send messages or change listings.
+    <a href="staff.html">Office sample pages</a>
+  </div>
+
+  <div class="translate-bar">
+    <div id="google_translate_element"></div>
+  </div>
+  <header>
+    <div class="site-header">
+      <div class="header-side">
+        115 S. Washington, Suite 2<br>
+        PO Box 9780<br>
+        Moscow, Idaho 83843
+      </div>
+      <a class="logo" href="index.html"><img src="static/images/pplogo.png" alt="Palouse Properties Inc"></a>
+      <div class="header-side header-contact">
+        <a class="contact-link" href="tel:2088826280">
+          <span class="contact-label">Phone</span>
+          208-882-6280
+        </a>
+        <span class="contact-fax">Fax 208-882-8707</span>
+        <a class="contact-link" href="mailto:rentals@palouseproperties.com">
+          <span class="contact-label">Email</span>
+          rentals@palouseproperties.com
+        </a>
+      </div>
+    </div>
+    <nav><a href="index.html">Home</a><a href="map.html" class="current">Map</a><a href="https://www.paylease.com/registration/pay_portal/6623/STD/?crd=1&amp;vpw=1680" target="_blank" rel="noopener">Pay Online</a><a href="applications.html">Applications & Forms</a><a href="faq.html">FAQ</a><a href="maintenance.html">Maintenance</a></nav>
+  </header>
+  <main>
+      <h1>Map</h1>
+      <p class="lead">9 units are available right now. Units that are filled are not shown here.</p>
+      
+      <div class="map-block">
+        <h2>Available units on the map</h2>
+        <p class="meta">Green pins are available rentals. The gold pin is the University of Idaho.</p>
+        <div id="unit-map" role="img" aria-label="Map of available units and the University of Idaho"></div>
+        <p class="map-legend">
+          <span><i class="map-dot map-dot-unit"></i> Available unit</span>
+          <span><i class="map-dot map-dot-campus"></i> University of Idaho</span>
+        </p>
+        <script type="application/json" id="map-data">{"campus": {"name": "University of Idaho", "lat": 46.727185, "lon": -117.014818}, "places": [{"label": "1005 W A St", "lat": 46.734315, "lon": -117.014327, "units": [{"address": "1005 W A St Apt 304", "href": "unit-1.html"}]}, {"label": "121 N Almon St", "lat": 46.734359, "lon": -117.004537, "units": [{"address": "121 N Almon St Suite 101", "href": "unit-2.html"}, {"address": "121 N Almon St Suite 102", "href": "unit-3.html"}]}, {"label": "2227 Bloom Ave", "lat": 46.716045, "lon": -116.980786, "units": [{"address": "2227 Bloom Ave Apt 204", "href": "unit-7.html"}]}, {"label": "232 Baker St", "lat": 46.735479, "lon": -117.0187, "units": [{"address": "232 Baker St Apt 201", "href": "unit-8.html"}]}, {"label": "422 East 8th St", "lat": 46.728287, "lon": -116.995967, "units": [{"address": "422 East 8th St Apt 1", "href": "unit-9.html"}]}, {"label": "1531 S Lenter St", "lat": 46.721086, "lon": -117.003715, "units": [{"address": "1531 S Lenter St Apt 11", "href": "unit-4.html"}]}, {"label": "1662 S Levick St", "lat": 46.720208, "lon": -117.001799, "units": [{"address": "1662 S Levick St Apt 1", "href": "unit-5.html"}]}, {"label": "2204 Bloom Ave", "lat": 46.715915, "lon": -116.983349, "units": [{"address": "2204 Bloom Ave Apt 101", "href": "unit-6.html"}]}]}</script>
+      </div>
+    
+    </main>
+  <footer>
+    115 S. Washington, Suite 2 · PO Box 9780 · Moscow, Idaho 83843<br>
+    Phone 208-882-6280 · Fax 208-882-8707 · rentals@palouseproperties.com
+  </footer>
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: "en"
+      }, "google_translate_element");
+      var tries = 0;
+      var timer = setInterval(function () {
+        var first = document.querySelector(".goog-te-combo option");
+        tries += 1;
+        if (first) {
+          first.textContent = "Language";
+          clearInterval(timer);
+        } else if (tries > 20) {
+          clearInterval(timer);
+        }
+      }, 150);
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <script type="module" src="static/map.js"></script>
+
+<script>
+(function () {
+  var form = document.querySelector("form.filters");
+  if (!form) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll("section.card article.unit[data-unit]"));
+  var featured = document.querySelector(".featured-block");
+  var count = document.querySelector(".lead");
+  var clear = document.querySelector(".clear-filters");
+  var total = cards.length;
+
+  function value(name) {
+    var field = form.elements[name];
+    return field ? String(field.value || "") : "";
+  }
+
+  function checked(name) {
+    var field = form.elements[name];
+    return !!(field && field.checked);
+  }
+
+  function matches(card) {
+    var bedrooms = value("bedrooms");
+    var maxRent = value("max_rent");
+    var housing = value("housing");
+    var pet = value("pet");
+    var baths = value("baths");
+    var kind = card.dataset.kind || "";
+    var beds = card.dataset.bedrooms;
+    var rent = Number(card.dataset.rent || 0);
+    var petKind = card.dataset.pet || "";
+    var bathCount = card.dataset.baths;
+    var laundry = card.dataset.laundry || "";
+
+    if (bedrooms === "studio" && (kind === "Commercial" || beds !== "0")) return false;
+    if (bedrooms === "1" || bedrooms === "2" || bedrooms === "3") {
+      if (kind === "Commercial" || beds !== bedrooms) return false;
+    }
+    if (bedrooms === "4" && (kind === "Commercial" || Number(beds) < 4)) return false;
+    if (maxRent && rent > Number(maxRent)) return false;
+    if (housing && kind !== housing) return false;
+    if (pet === "none" && petKind !== "none") return false;
+    if (pet === "pet" && petKind !== "pet") return false;
+    if (pet === "cat" && petKind !== "cat") return false;
+    if (pet === "pet_or_cat" && petKind !== "pet" && petKind !== "cat") return false;
+    if (baths === "1" || baths === "2" || baths === "3") {
+      if (String(bathCount) !== baths) return false;
+    }
+    if (baths === "4" && Number(bathCount) < 4) return false;
+
+    var laundryPicked = ["washer_dryer", "hookups", "coin"].filter(checked);
+    if (laundryPicked.length && laundryPicked.indexOf(laundry) === -1) return false;
+    var flags = ["dishwasher", "wsg", "ac", "garage", "furnished", "internet"];
+    for (var i = 0; i < flags.length; i++) {
+      if (checked(flags[i]) && card.dataset[flags[i]] !== "1") return false;
+    }
+    return true;
+  }
+
+  function applyFilters(event) {
+    if (event) event.preventDefault();
+    var active = Boolean(
+      value("bedrooms") || value("max_rent") || value("housing") || value("pet") || value("baths") ||
+      ["washer_dryer", "hookups", "coin", "dishwasher", "wsg", "ac", "garage", "furnished", "internet"].some(checked)
+    );
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = matches(card);
+      card.hidden = !ok;
+      if (ok) shown += 1;
+    });
+    if (featured) featured.hidden = active;
+    if (count) {
+      count.textContent = active
+        ? "Showing " + shown + " of " + total + " available units. Units that are filled are not listed here."
+        : (total === 1 ? "1 unit is available right now. Units that are filled are not listed here." : total + " units are available right now. Units that are filled are not listed here.");
+    }
+    if (clear) clear.hidden = !active;
+    var empty = document.querySelector(".filter-empty");
+    if (empty) empty.hidden = shown !== 0;
+  }
+
+  form.addEventListener("submit", applyFilters);
+  form.addEventListener("change", applyFilters);
+  if (clear) {
+    clear.addEventListener("click", function (event) {
+      event.preventDefault();
+      form.reset();
+      applyFilters();
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
