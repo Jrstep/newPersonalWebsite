@@ -129,6 +129,17 @@ header { padding: 8px 0 12px; }
   width: auto;
 }
 
+.office-label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
 .goog-te-banner-frame,
 iframe.VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
 body { top: 0 !important; }
